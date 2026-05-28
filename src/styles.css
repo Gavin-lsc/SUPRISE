@@ -8,14 +8,12 @@
   background: #04060d;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 20% 20%, #131f3a, #05070f 48%, #020308);
+  background: radial-gradient(circle at 20% 20%, #121b35, #05070f 50%, #020308);
 }
 
 .app-shell {
@@ -39,10 +37,11 @@ body {
 .bg-aurora {
   position: absolute;
   inset: -20%;
-  background: radial-gradient(circle at 30% 30%, rgba(74, 125, 255, 0.25), transparent 40%),
-    radial-gradient(circle at 70% 65%, rgba(93, 137, 255, 0.18), transparent 45%);
+  background:
+    radial-gradient(circle at 28% 30%, rgba(74, 125, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 70% 65%, rgba(93, 137, 255, 0.13), transparent 45%);
   filter: blur(38px);
-  animation: drift 11s ease-in-out infinite alternate;
+  animation: drift 12s ease-in-out infinite alternate;
 }
 
 @keyframes drift {
@@ -50,55 +49,196 @@ body {
   to { transform: translate3d(2%, 3%, 0) scale(1.08); }
 }
 
+.gear-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.fate-wheel {
+  position: relative;
+  width: min(72vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.88;
+  animation: spin 34s linear infinite;
+  background:
+    radial-gradient(circle, rgba(255, 244, 188, 0.9) 0 2%, rgba(255, 106, 73, 0.62) 3% 9%, transparent 17%),
+    repeating-conic-gradient(from 0deg, rgba(231, 169, 88, 0.48) 0deg 1deg, transparent 1deg 8deg),
+    radial-gradient(circle, transparent 0 36%, rgba(218, 148, 68, 0.28) 37% 38%, transparent 39% 49%, rgba(218, 148, 68, 0.38) 50% 51%, transparent 52% 65%, rgba(218, 148, 68, 0.5) 66% 67%, transparent 68%);
+  box-shadow: 0 0 70px rgba(255, 122, 70, 0.22), inset 0 0 34px rgba(255, 196, 100, 0.12);
+}
+
+.fate-wheel::before,
+.fate-wheel::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(225, 158, 75, 0.62);
+}
+
+.fate-wheel::before {
+  inset: 8%;
+  background:
+    linear-gradient(30deg, transparent 48%, rgba(235, 174, 91, 0.55) 49%, rgba(235, 174, 91, 0.55) 51%, transparent 52%),
+    linear-gradient(95deg, transparent 48%, rgba(235, 174, 91, 0.42) 49%, rgba(235, 174, 91, 0.42) 51%, transparent 52%),
+    linear-gradient(145deg, transparent 48%, rgba(235, 174, 91, 0.36) 49%, rgba(235, 174, 91, 0.36) 51%, transparent 52%);
+}
+
+.fate-wheel::after {
+  inset: 23%;
+  border-color: rgba(255, 226, 160, 0.38);
+  box-shadow: 0 0 38px rgba(255, 97, 59, 0.24);
+}
+
+.wheel-core {
+  position: absolute;
+  inset: 42%;
+  border-radius: 50%;
+  background: #fff7bd;
+  box-shadow: 0 0 18px #fff2a4, 0 0 58px rgba(255, 92, 55, 0.85);
+}
+
+.wheel-orbit {
+  position: absolute;
+  inset: 27%;
+  border: 1px solid rgba(255, 228, 176, 0.38);
+  border-radius: 50%;
+}
+
+.orbit-a { transform: rotateX(62deg) rotateZ(25deg); }
+.orbit-b { transform: rotateX(62deg) rotateZ(115deg); }
+
+.zodiac-sign {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: rgba(255, 185, 88, 0.9);
+  font-size: 20px;
+  text-shadow: 0 0 10px rgba(255, 155, 74, 0.42);
+  transform: rotate(var(--angle)) translateY(calc(min(72vw, 460px) * -0.42)) rotate(calc(var(--angle) * -1));
+  transform-origin: center;
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
 .card {
   position: relative;
   width: min(92vw, 460px);
-  padding: 32px 24px;
-  border-radius: 16px;
-  background: rgba(7, 13, 28, 0.62);
-  border: 1px solid rgba(153, 190, 255, 0.24);
-  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  background: rgba(7, 13, 28, 0.22);
+  border: 1px solid rgba(153, 190, 255, 0.08);
+  backdrop-filter: blur(8px);
 }
 
-.title { font-size: 28px; margin: 0; }
-.subtitle { color: #bad0ff; margin: 10px 0 20px; }
+.card.minimal {
+  padding: 24px;
+}
+
+.input-shell {
+  position: relative;
+  padding: 2px;
+  border-radius: 13px;
+  background: rgba(130, 174, 255, 0.12);
+  overflow: hidden;
+}
+
+.input-shell::before {
+  content: '';
+  position: absolute;
+  inset: -95%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 284deg, rgba(255, 240, 170, 0.2) 300deg, #ffffff 318deg, rgba(97, 206, 255, 0.85) 326deg, transparent 346deg);
+  animation: border-sweep 1.9s linear infinite;
+}
+
+.input-shell::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 12px;
+  background: rgba(6, 10, 22, 0.92);
+}
+
+@keyframes border-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 
 .name-input {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  border: 1px solid rgba(153, 190, 255, 0.28);
-  background: rgba(6, 10, 22, 0.8);
+  border: 0;
+  background: transparent;
   color: #e8f1ff;
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   outline: none;
-  animation: breathe 3.4s ease-in-out infinite;
+  font-size: 18px;
 }
 
 .confirm-btn {
   width: 100%;
   margin-top: 14px;
-  padding: 11px;
-  border: none;
+  padding: 12px;
+  border: 1px solid rgba(255, 226, 165, 0.16);
   border-radius: 12px;
-  background: linear-gradient(90deg, #5479ff, #7b9dff);
+  background: linear-gradient(92deg, rgba(190, 122, 48, 0.75), rgba(87, 164, 215, 0.72));
   color: #fff;
   cursor: pointer;
 }
 
-.page-blessing { background: #04060d; }
-.scene-wrap { position: absolute; inset: 0; }
-.scene-wrap.easter { filter: saturate(1.2); }
+.page-blessing {
+  background: #04060d;
+}
+
+.semantic-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.38;
+}
+
+.theme-default { background: radial-gradient(circle at 50% 30%, rgba(120, 150, 255, 0.22), transparent 58%); }
+.theme-blade { background: linear-gradient(160deg, rgba(94, 135, 255, 0.32), transparent 55%), radial-gradient(circle at 75% 30%, rgba(191, 225, 255, 0.2), transparent 50%); }
+.theme-stars { background: radial-gradient(circle at 20% 20%, rgba(122, 166, 255, 0.35), transparent 45%), radial-gradient(circle at 75% 70%, rgba(104, 137, 255, 0.2), transparent 52%); }
+.theme-zen { background: radial-gradient(circle at 50% 50%, rgba(128, 148, 238, 0.28), transparent 60%); }
+.theme-sunrise { background: radial-gradient(circle at 30% 35%, rgba(255, 171, 110, 0.35), transparent 45%), linear-gradient(180deg, rgba(255, 140, 108, 0.2), transparent 60%); }
+.theme-home { background: radial-gradient(circle at 50% 35%, rgba(255, 203, 144, 0.35), transparent 48%), linear-gradient(180deg, rgba(255, 176, 128, 0.18), transparent 65%); }
+.theme-mischief { background: radial-gradient(circle at 25% 25%, rgba(152, 196, 255, 0.35), transparent 45%), radial-gradient(circle at 70% 75%, rgba(138, 173, 255, 0.2), transparent 50%); }
+
+.scene-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.scene-wrap.easter {
+  filter: saturate(1.2);
+}
 
 .exit-btn {
-  position: absolute;
-  top: 14px;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
   left: 14px;
-  z-index: 10;
-  border: 1px solid rgba(160, 197, 255, 0.35);
-  background: rgba(5, 10, 22, 0.5);
-  color: #dce9ff;
-  padding: 8px 14px;
+  z-index: 60;
+  pointer-events: auto;
+  border: 1px solid rgba(220, 226, 235, 0.42);
+  background: rgba(12, 15, 20, 0.78);
+  color: #f2f5f8;
+  padding: 12px 20px;
   border-radius: 10px;
+  backdrop-filter: blur(8px);
+  font-size: 15px;
+  line-height: 1;
 }
 
 .parse-overlay {
@@ -113,46 +253,101 @@ body {
 
 .parse-overlay.active {
   opacity: 1;
-  background: rgba(3, 6, 14, 0.58);
-  backdrop-filter: blur(6px);
+  perspective: 650px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 170, 84, 0.14), rgba(3, 6, 14, 0.72) 54%);
+  backdrop-filter: blur(8px);
 }
 
-.scan-ring {
+.parse-depth-field {
   position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  border: 1px solid rgba(126, 169, 255, 0.45);
-  box-shadow: 0 0 25px rgba(95, 153, 255, 0.3);
-  animation: pulse 1.6s linear infinite;
+  width: 280px;
+  height: 280px;
+  transform-style: preserve-3d;
+  animation: parse-approach 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-@keyframes pulse {
-  from { transform: scale(0.92); opacity: 0.45; }
-  to { transform: scale(1.07); opacity: 0.95; }
+.parse-depth-field span {
+  position: absolute;
+  inset: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 234, 184, 0.88);
+  box-shadow: 0 0 16px rgba(255, 184, 96, 0.88);
+}
+
+.parse-depth-field span:nth-child(1) { transform: translate3d(-112px, -48px, -160px); }
+.parse-depth-field span:nth-child(2) { transform: translate3d(92px, 58px, -80px); }
+.parse-depth-field span:nth-child(3) { transform: translate3d(12px, -112px, -220px); }
+
+@keyframes parse-approach {
+  0% { opacity: 0.25; transform: translateZ(-360px) scale(0.35) rotateZ(-12deg); }
+  65% { opacity: 1; transform: translateZ(20px) scale(1.04) rotateZ(0deg); }
+  100% { opacity: 0.72; transform: translateZ(80px) scale(1.08); }
 }
 
 .parse-text {
   position: relative;
-  letter-spacing: 0.1em;
-  color: #d7e7ff;
+  color: rgba(236, 246, 255, 0.95);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: 0 0 18px rgba(255, 205, 129, 0.52);
+  transform-style: preserve-3d;
+  animation: parse-text-approach 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.parse-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(116, 214, 255, 0.42);
+  transform: translateZ(-16px);
+}
+
+@keyframes parse-text-approach {
+  0% { opacity: 0; transform: translateZ(-300px) scale(0.55); filter: blur(10px); }
+  70% { opacity: 1; transform: translateZ(32px) scale(1.03); filter: blur(0); }
+  100% { opacity: 0.84; transform: translateZ(72px) scale(1.07); }
 }
 
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 26px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
   transform: translateX(-50%);
   background: rgba(17, 26, 49, 0.9);
   color: #e4efff;
   border: 1px solid rgba(146, 184, 255, 0.35);
   border-radius: 999px;
   padding: 8px 14px;
+  z-index: 20;
 }
 
 .to-blessing .page-enter { opacity: 0; filter: blur(6px); }
 .to-input .page-blessing { opacity: 0; filter: blur(6px); }
 
 @media (max-width: 767px) {
-  .title { font-size: 22px; }
+  .card.minimal {
+    width: calc(100vw - 26px);
+    padding: 18px;
+  }
+
+  .name-input {
+    font-size: 17px;
+  }
+
+  .blessing-foreground {
+    display: none;
+  }
+
+  .fate-wheel {
+    width: min(88vw, 360px);
+  }
+
+  .zodiac-sign {
+    font-size: 17px;
+    transform: rotate(var(--angle)) translateY(calc(min(88vw, 360px) * -0.42)) rotate(calc(var(--angle) * -1));
+  }
 }

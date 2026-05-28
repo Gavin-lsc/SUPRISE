@@ -29,6 +29,7 @@ export default function App() {
       clearToastLater();
       return;
     }
+
     setStage('parsing');
     const resolved = resolveBlessing(trimmed);
     setTimeout(() => {
@@ -45,8 +46,9 @@ export default function App() {
       {stage === 'blessing' && (
         <BlessingPage
           blessing={result.blessing}
-          isEasterEgg={result.isEasterEgg}
+          blessingTheme={result.blessingTheme}
           profile={profile}
+          theme={result.theme}
           onExit={() => {
             setStage('input');
             setName('');

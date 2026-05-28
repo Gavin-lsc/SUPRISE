@@ -41,7 +41,7 @@ export default [
       'react/react-in-jsx-scope': 'off',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'react/prop-types': 'off',
-      'react/no-unknown-property': ['error', { ignore: ['attach', 'args', 'count', 'array', 'itemSize', 'transparent', 'blending', 'depthWrite', 'position', 'intensity'] }]
+      'react/no-unknown-property': ['error', { ignore: ['attach', 'args', 'count', 'array', 'itemSize', 'transparent', 'blending', 'depthWrite', 'position', 'intensity', 'geometry', 'map', 'sizeAttenuation'] }]
     }
   }
 ];
